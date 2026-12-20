@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "My account", robots: { index: false 
 const LABEL: Record<string, string> = {
   pending: "Payment not completed",
   paid: "Confirmed",
-  processing: "Being packed",
+  processing: "Packed",
   shipped: "Shipped",
   delivered: "Delivered",
   cancelled: "Cancelled",

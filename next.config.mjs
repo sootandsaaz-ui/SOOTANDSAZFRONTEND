@@ -37,7 +37,12 @@ const nextConfig = {
     return Object.entries(ALIASES).map(([source, destination]) => ({ source, destination, permanent: false }));
   },
   async headers() {
-    return [{ source: "/fonts/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
+    const keep = (value) => [{ key: "Cache-Control", value }];
+    return [
+      { source: "/fonts/:file*", headers: keep("public, max-age=31536000, immutable") },
+      // Photos and videos that ship with the site: returning visitors don't download them again.
+      { source: "/(images|videos)/:file*", headers: keep("public, max-age=86400, stale-while-revalidate=604800") },
+    ];
   },
   // The shop has no API of its own: browser calls to /api/* (cart checkout, login, discount codes,
   // uploaded photos) are forwarded to the backend. Cookies pass through, so logins work as before.

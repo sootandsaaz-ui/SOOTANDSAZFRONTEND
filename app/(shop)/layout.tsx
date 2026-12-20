@@ -5,6 +5,7 @@ import MotionEffects from "@/components/shop/MotionEffects";
 import RevealObserver from "@/components/shop/RevealObserver";
 import { WishlistProvider } from "@/components/shop/Wishlist";
 import WhatsAppFloat from "@/components/shop/WhatsAppFloat";
+import NavProgress from "@/components/shop/NavProgress";
 import { InstagramIcon, SparkleIcon, WhatsAppIcon } from "@/components/shop/Icons";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_DISPLAY, waLink } from "@/lib/constants";
 import { withJewellery } from "@/lib/catalog";
@@ -13,13 +14,15 @@ import { api } from "@/lib/api";
 import type { Catalog, SiteSettings } from "@/lib/types";
 
 export default async function ShopLayout({ children }: { children: React.ReactNode }) {
-  const [{ settings, catalog }, jar] = await Promise.all([api<{ settings: SiteSettings; catalog: Catalog }>("/api/site"), cookies()]);
+  const jar = await cookies();
+  const { settings, catalog } = await api<{ settings: SiteSettings; catalog: Catalog }>("/api/site", { cached: true });
   const { ticker } = settings;
   const customerId = jar.has("ss_customer");
   const collections = withJewellery(catalog.collections);
   return (
     <CartProvider>
       <WishlistProvider>
+      <NavProgress />
       <MotionEffects />
       <div className="announce" role="region" aria-label="Offers">
         <div className="ticker" aria-hidden="true">

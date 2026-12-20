@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import AddressFields from "@/components/shop/AddressFields";
+import PasswordInput from "@/components/shop/PasswordInput";
 
 type Mode = "login" | "register" | "forgot";
 
@@ -79,7 +80,7 @@ function AuthForm() {
             {mode !== "forgot" && (
               <label>
                 <span>Password {mode === "register" && <span className="muted small">(at least 8 characters)</span>}</span>
-                <input name="password" type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} minLength={mode === "register" ? 8 : undefined} required />
+                <PasswordInput autoComplete={mode === "login" ? "current-password" : "new-password"} minLength={mode === "register" ? 8 : undefined} />
               </label>
             )}
             {error && (

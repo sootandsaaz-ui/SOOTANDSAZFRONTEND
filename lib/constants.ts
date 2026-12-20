@@ -4,12 +4,11 @@ export const INSTAGRAM_HANDLE = "@sootandsaaz";
 
 /**
  * WhatsApp, for questions only (orders are placed and paid on the website).
- * ⚠ PLACEHOLDER: replace with the store's real number: country code + number, digits only
- * (e.g. "919876543210" for +91 98765 43210). Until then, WhatsApp buttons open a chat with nobody.
+ * Country code + number, digits only.
  */
-export const WHATSAPP_NUMBER = "910000000000";
+export const WHATSAPP_NUMBER = "919928098131";
 /** Optional: the number as shown on the site, e.g. "+91 98765 43210". Leave empty to show "Chat with us". */
-export const WHATSAPP_DISPLAY = "";
+export const WHATSAPP_DISPLAY = "+91 99280 98131";
 /** A wa.me link that opens WhatsApp with `text` already typed in. */
 export const waLink = (text = "Hi Soot & Saaz! I'd like to know more.") =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;

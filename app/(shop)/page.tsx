@@ -9,17 +9,17 @@ import ReelsRail from "@/components/shop/ReelsRail";
 import WhatsAppContactForm from "@/components/shop/WhatsAppContactForm";
 import { FREE_SHIPPING_ABOVE, INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_DISPLAY, waLink } from "@/lib/constants";
 import { jewelleryOf } from "@/lib/catalog";
+import { connection } from "next/server";
 import { api } from "@/lib/api";
 import type { Catalog, Product, SiteSettings } from "@/lib/types";
 import { formatINR } from "@/lib/format";
 
-export const dynamic = "force-dynamic";
 type HomeData = { spotlight: (Product & { description: string }) | null; latest: Product[]; bestsellers: Product[]; jewellery: Product[] };
 
 /** If the backend is unreachable the page still renders, just without product rows. */
 async function loadProducts() {
   try {
-    const d = await api<HomeData>("/api/home");
+    const d = await api<HomeData>("/api/home", { cached: true });
     return { spotlight: d.spotlight, latest: d.latest.map(toCard), bestsellers: d.bestsellers.map(toCard), jewellery: d.jewellery.map(toCard) };
   } catch (e) {
     console.error("Home: could not load products", e);
@@ -79,7 +79,8 @@ const STEPS = [
 ];
 
 export default async function Home() {
-  const [{ spotlight, latest, bestsellers, jewellery }, site] = await Promise.all([loadProducts(), api<{ settings: SiteSettings; catalog: Catalog }>("/api/site")]);
+  await connection(); // built per visit, so building the site never needs the backend
+  const [{ spotlight, latest, bestsellers, jewellery }, site] = await Promise.all([loadProducts(), api<{ settings: SiteSettings; catalog: Catalog }>("/api/site", { cached: true })]);
   const { catalog } = site;
   const { hero, reels, banners } = site.settings;
   const clothing = catalog.collections.find((c) => c.key === "clothing")?.categories ?? catalog.categories.filter((c) => c.collection === "clothing");

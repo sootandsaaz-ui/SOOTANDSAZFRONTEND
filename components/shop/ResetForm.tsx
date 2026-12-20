@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import PasswordInput from "./PasswordInput";
 
 /** Opened from the link in the password-reset email. */
 export default function ResetForm({ token }: { token: string }) {
@@ -34,7 +35,7 @@ export default function ResetForm({ token }: { token: string }) {
             <span>
               New password <span className="muted small">(at least 8 characters)</span>
             </span>
-            <input name="password" type="password" autoComplete="new-password" minLength={8} required />
+            <PasswordInput autoComplete="new-password" minLength={8} />
           </label>
           {error && (
             <p className="error" role="alert">

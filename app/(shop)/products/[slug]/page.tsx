@@ -10,12 +10,10 @@ import { apiOrNull } from "@/lib/api";
 import { formatINR } from "@/lib/format";
 import type { Product } from "@/lib/types";
 
-export const dynamic = "force-dynamic";
-
 type P = Promise<{ slug: string }>;
 
 /** Product + related, or null if it doesn't exist / is hidden. */
-const load = (slug: string) => apiOrNull<{ product: Product; related: Product[] }>(`/api/products/${encodeURIComponent(slug)}`);
+const load = (slug: string) => apiOrNull<{ product: Product; related: Product[] }>(`/api/products/${encodeURIComponent(slug)}`, { cached: true });
 
 export async function generateMetadata({ params }: { params: P }): Promise<Metadata> {
   const p = (await load((await params).slug))?.product;

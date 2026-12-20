@@ -1030,3 +1030,26 @@ html, body { overflow-x: clip; }
 .state-list li.is-at { background: var(--mint); color: var(--forest); }
 .state-list li[aria-selected="true"] { font-weight: 700; }
 .state-list .state-none { color: var(--muted); cursor: default; }
+
+/* Password box with a show/hide button */
+.password-box { position: relative; display: block; }
+.password-box input { padding-right: 48px !important; }
+.password-box input::-ms-reveal { display: none; }
+.password-box button { position: absolute; right: 4px; top: 50%; translate: 0 -50%; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 999px; background: none; color: var(--muted); cursor: pointer; }
+.password-box button:hover { color: var(--forest); }
+
+/* Loading: gold line while a page opens, and grey shapes where content will appear */
+.nav-progress { position: fixed; z-index: 1000; top: 0; left: 0; height: 3px; width: 100%; background: linear-gradient(90deg, var(--gold), #e3c47e); transform-origin: left; animation: navProgress 8s cubic-bezier(0.08, 0.8, 0.2, 1) both; pointer-events: none; }
+@keyframes navProgress { from { transform: scaleX(0.04); } to { transform: scaleX(0.94); } }
+.skel { border-radius: 10px; background: linear-gradient(100deg, #ece7d9 35%, #f7f3e9 50%, #ece7d9 65%) 0 0 / 250% 100%; animation: skel 1.3s linear infinite; }
+@keyframes skel { from { background-position: 100% 0; } to { background-position: -25% 0; } }
+.skel-title { height: 38px; width: min(280px, 70%); margin: 8px 0 24px; }
+.skel-line { height: 15px; margin: 12px 0; }
+.skel-line.short { width: 45%; }
+.skel-block { height: 170px; margin: 20px 0; border-radius: 16px; }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
+.skel-photo { aspect-ratio: 4 / 5; border-radius: 16px; }
+.skel-button { height: 52px; margin-top: 28px; border-radius: 999px; }
+
+.order-item { display: flex; align-items: center; gap: 14px; }
+.order-item img { width: 56px; height: 70px; object-fit: cover; border-radius: 10px; }

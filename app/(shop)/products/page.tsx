@@ -7,7 +7,6 @@ import { api } from "@/lib/api";
 import { JEWELLERY_FALLBACK, waLink, type CollectionKey } from "@/lib/constants";
 import type { Product } from "@/lib/types";
 
-export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Shop" };
 
 type Params = { category?: string; collection?: string; q?: string; sort?: string; size?: string; price?: string; stock?: string };
@@ -55,14 +54,14 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
     return `/api/products?${qs}`;
   };
 
-  const data = await api<ListData>(query({ category, collection: one("collection") }));
+  const data = await api<ListData>(query({ category, collection: one("collection") }), { cached: !q });
   let { products, chips } = data;
   let col = data.collection;
   // The admin hasn't set up a Jewellery collection yet: use the built-in jewellery categories.
   const jewelFallback = !data.collections.some((c) => c.key === "jewellery");
   const collections = jewelFallback ? [...data.collections, { key: JEWELLERY_FALLBACK.key, label: JEWELLERY_FALLBACK.label }] : data.collections;
   if (jewelFallback && !category && one("collection") === "jewellery") {
-    const lists = await Promise.all(JEWEL_NAMES.map((c) => api<ListData>(query({ category: c })).then((d) => d.products).catch(() => [])));
+    const lists = await Promise.all(JEWEL_NAMES.map((c) => api<ListData>(query({ category: c }), { cached: !q }).then((d) => d.products).catch(() => [])));
     products = lists.flat().sort(bySort(sort));
     chips = JEWEL_NAMES;
     col = { key: "jewellery", label: JEWELLERY_FALLBACK.label };
