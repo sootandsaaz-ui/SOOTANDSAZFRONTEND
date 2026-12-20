@@ -36,6 +36,9 @@ const nextConfig = {
   async redirects() {
     return Object.entries(ALIASES).map(([source, destination]) => ({ source, destination, permanent: false }));
   },
+  async headers() {
+    return [{ source: "/fonts/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
+  },
   // The shop has no API of its own: browser calls to /api/* (cart checkout, login, discount codes,
   // uploaded photos) are forwarded to the backend. Cookies pass through, so logins work as before.
   async rewrites() {
