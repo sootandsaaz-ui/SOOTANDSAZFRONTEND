@@ -109,7 +109,9 @@ export default function Header({ collections, signedIn }: { collections: Catalog
 
           <Link href="/" className="logo logo-mark" aria-label="Soot & Saaz home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-mark.png" alt="Soot & Saaz" width={194} height={361} />
+            <span className="logo-word">Soot</span>
+            <img src="/logo-mark.png" alt="" width={194} height={361} />
+            <span className="logo-word">Saaz</span>
           </Link>
 
           <div className="header-actions">

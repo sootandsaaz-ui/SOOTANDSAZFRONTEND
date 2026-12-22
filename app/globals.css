@@ -1137,3 +1137,12 @@ html, body { overflow-x: clip; }
 .drawer-logo img { height: 34px; width: auto; }
 @media (max-width: 760px) { .logo-mark img { height: 46px; } }
 .footer-mark { display: block; height: 64px; width: auto; margin-bottom: 14px; }
+
+/* Header logo: Soot [monogram] Saaz */
+.logo-mark { gap: 12px; }
+.logo span.logo-word { font-family: var(--serif); font-size: 1.45rem; font-weight: 500; font-style: normal; color: var(--forest); text-transform: uppercase; letter-spacing: 0.14em; line-height: 1; }
+@media (max-width: 760px) {
+  .logo-mark { gap: 7px; }
+  .logo span.logo-word { font-size: 1.02rem; letter-spacing: 0.1em; }
+}
+@media (max-width: 360px) { .logo span.logo-word { font-size: 0.92rem; letter-spacing: 0.06em; } }
