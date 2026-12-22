@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Link from "next/link";
 import { ArrowIcon } from "./Icons";
 
-/** One sliding row of square category tiles: four on a computer, two and a bit on a phone (swipe). */
+/** One sliding row of category tiles, shaped like the product cards: four on a computer, two and a bit on a phone (swipe). */
 export default function CategoryRail({ categories, label }: { categories: { name: string; image: string }[]; label: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const go = (dir: 1 | -1) => {
@@ -23,7 +23,7 @@ export default function CategoryRail({ categories, label }: { categories: { name
             data-reveal="wipe"
             style={{ "--d": `${(i % 4) * 90}ms` } as React.CSSProperties}
           >
-            {image ? <img src={image} alt="" loading="lazy" /> : <span className="style-blank">{name[0]}</span>}
+            <span className="style-photo">{image ? <img src={image} alt={name} loading="lazy" /> : <span className="style-blank">{name[0]}</span>}</span>
             <span className="style-name">
               {name} <ArrowIcon size={16} />
             </span>

@@ -58,6 +58,8 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
 
         <div className="container footer-grid">
           <div className="footer-brand">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="footer-mark" src="/logo-mark-gold.png" alt="" width={194} height={361} />
             <strong className="logo">
               Soot <span>&amp;</span> Saaz
             </strong>
@@ -95,6 +97,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
           <div className="footer-col">
             <h4>About</h4>
             <Link href="/about">Our story</Link>
+            <Link href="/blog">Journal</Link>
             <Link href="/account">My account</Link>
             <Link href="/wishlist">Wishlist</Link>
             <Link href="/privacy">Privacy policy</Link>

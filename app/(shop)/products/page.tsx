@@ -7,7 +7,36 @@ import { api } from "@/lib/api";
 import { JEWELLERY_FALLBACK, waLink, type CollectionKey } from "@/lib/constants";
 import type { Product } from "@/lib/types";
 
-export const metadata: Metadata = { title: "Shop" };
+/** Search-friendly titles for each category and collection. */
+const SEO: Record<string, [string, string]> = {
+  clothing: ["Women's Ethnic Clothing: Kurtis, Co-ord Sets & Suits", "Hand block-printed cotton kurtis, short kurtis, co-ord sets, festive suits and patchwork tops, made in Jodhpur."],
+  jewellery: ["Handpicked Jewellery: Necklaces, Bangles, Rings & Jhumkas", "Necklaces, bangles, rings and jhumkas, handpicked to wear with our block-printed kurtis and suits."],
+  accessories: ["Accessories: Bandanas, Scarves & Bags", "Bandanas, scarves and bags to finish your look, from Soot & Saaz in Jodhpur."],
+};
+
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
+  const sp = await searchParams;
+  const one = (k: string) => (Array.isArray(sp[k]) ? sp[k][0] : sp[k]) || "";
+  const category = one("category");
+  const collection = one("collection");
+  // Filtered, sorted and searched views are copies of these pages: point Google at the main one.
+  if (category) {
+    const name = category.slice(0, 40);
+    return {
+      title: `${name} for Women: Shop Online`,
+      description: `Shop ${name.toLowerCase()} from Soot & Saaz: hand block-printed and made in small batches in Jodhpur. Secure payment and delivery across India.`,
+      alternates: { canonical: `/products?category=${encodeURIComponent(name)}` },
+    };
+  }
+  const seo = SEO[collection];
+  if (seo) return { title: seo[0], description: seo[1], alternates: { canonical: `/products?collection=${collection}` } };
+  return {
+    title: "Shop All: Block Print Kurtis, Co-ord Sets & Jewellery",
+    description: "Shop every Soot & Saaz piece: hand block-printed kurtis, co-ord sets, festive suits, patchwork tops and handpicked jewellery from Jodhpur.",
+    alternates: { canonical: "/products" },
+    robots: one("q") ? { index: false, follow: true } : undefined,
+  };
+}
 
 type Params = { category?: string; collection?: string; q?: string; sort?: string; size?: string; price?: string; stock?: string };
 type ListData = {

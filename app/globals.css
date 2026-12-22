@@ -1053,3 +1053,87 @@ html, body { overflow-x: clip; }
 
 .order-item { display: flex; align-items: center; gap: 14px; }
 .order-item img { width: 56px; height: 70px; object-fit: cover; border-radius: 10px; }
+
+/* ── 22 Dec: calmer home page ── */
+/* Smaller hero headline, especially on phones */
+.hero-title { font-size: clamp(2.1rem, 4.6vw, 4.2rem); line-height: 1.05; margin-bottom: 18px; }
+@media (max-width: 640px) { .hero-title { font-size: clamp(1.9rem, 8.6vw, 2.4rem); } }
+/* Thinner scrolling band */
+.marquee { padding: 9px 0; }
+.marquee-group span { gap: 20px; padding-right: 20px; font-size: clamp(1.05rem, 1.7vw, 1.35rem); }
+.marquee-group svg { width: 13px; height: 13px; }
+/* Category tiles: the same shape and size as the product cards, name underneath */
+.styles { --gap: clamp(12px, 1.3vw, 20px); }
+.style-tile { aspect-ratio: auto; overflow: visible; background: none; color: var(--ink); border-radius: 0; }
+.style-tile:hover { transform: none; box-shadow: none; }
+.style-tile::before, .style-tile::after { content: none; }
+.style-photo { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: var(--sq); overflow: hidden; background: var(--paper); isolation: isolate; transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+.style-tile:hover .style-photo { transform: translateY(-5px); box-shadow: 0 22px 40px -18px rgba(14, 42, 31, 0.35); }
+.style-name { position: static; justify-content: flex-start; margin-top: 12px; font-size: 1.12rem; text-align: left; color: var(--forest); }
+.style-tile:hover .style-name { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+@media (max-width: 640px) { .styles { grid-auto-columns: calc((100% - 2 * var(--gutter) - var(--gap)) / 2 - 18px); } }
+
+/* ── Journal (blog) ── */
+.blog-head { max-width: 640px; margin-bottom: 36px; }
+.blog-head h1 { color: var(--forest); }
+.blog-photo { display: block; aspect-ratio: 4 / 3; border-radius: var(--sq); overflow: hidden; background: var(--paper); }
+.blog-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+.blog-lead, .blog-card { color: var(--ink); }
+.blog-lead:hover, .blog-card:hover { text-decoration: none; }
+.blog-lead:hover img, .blog-card:hover img { transform: scale(1.04); }
+.blog-lead { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(20px, 4vw, 56px); align-items: center; margin-bottom: 56px; }
+.blog-lead .blog-photo { aspect-ratio: 16 / 11; }
+.blog-lead h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--forest); margin: 8px 0 12px; }
+.blog-lead p, .blog-card p { color: var(--muted); }
+.blog time, .post-head time { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px clamp(14px, 2vw, 28px); }
+.blog-card { display: grid; gap: 8px; align-content: start; }
+.blog-card .blog-photo { margin-bottom: 6px; }
+.blog-card h2, .blog-card h3 { font-size: 1.3rem; color: var(--forest); margin: 0; }
+
+.post { max-width: 980px; }
+.post-head { max-width: 760px; margin: 0 auto 40px; text-align: center; }
+.post-head h1 { color: var(--forest); font-size: clamp(2rem, 4.4vw, 3.2rem); margin: 10px 0 14px; }
+.post-lead { font-size: 1.15rem; color: var(--muted); }
+.post-part { margin: 0 auto 52px; display: grid; gap: 22px; }
+.post-part.is-side { grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(20px, 4vw, 52px); }
+.post-part.is-side.is-flip .collage { order: 2; }
+.post-text { max-width: 680px; width: 100%; margin: 0 auto; font-size: 1.05rem; line-height: 1.8; }
+.post-part.is-side .post-text { margin: 0; }
+.post-text h2 { color: var(--forest); font-size: clamp(1.4rem, 2.4vw, 1.8rem); }
+.post-text p { margin: 0 0 1em; }
+.post-cta { text-align: center; padding: 36px 0 10px; border-top: 1px solid var(--line); }
+.post-cta p { font-family: var(--serif); font-size: 1.5rem; color: var(--forest); margin: 0 0 14px; }
+
+/* Collages: 1 photo fills, 2 side by side, 3 = one tall + two, 4 = grid, 5 = two + three */
+.collage { display: grid; gap: 10px; }
+.collage img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--sq); background: var(--paper); }
+.collage-1 img { aspect-ratio: 4 / 3; height: auto; }
+.post-part.is-side .collage-1 img { aspect-ratio: 4 / 5; }
+.collage-2 { grid-template-columns: 1fr 1fr; }
+.collage-2 img { aspect-ratio: 4 / 5; }
+.collage-3 { grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; aspect-ratio: 4 / 3; }
+.collage-3 img:first-child { grid-row: span 2; }
+.collage-4 { grid-template-columns: 1fr 1fr; }
+.collage-4 img { aspect-ratio: 1; }
+.collage-5 { grid-template-columns: repeat(6, 1fr); }
+.collage-5 img { grid-column: span 2; aspect-ratio: 1; }
+.collage-5 img:nth-child(-n + 2) { grid-column: span 3; aspect-ratio: 4 / 3; }
+
+@media (max-width: 860px) {
+  .blog-lead, .post-part.is-side { grid-template-columns: 1fr; }
+  .post-part.is-side.is-flip .collage { order: 0; }
+  .blog-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .blog-grid { grid-template-columns: 1fr; }
+  .collage { gap: 6px; }
+}
+
+/* ── Monogram logo in the header ── */
+.logo-mark img { display: block; height: 58px; width: auto; transition: opacity 0.3s var(--ease); }
+.logo-mark:hover img { opacity: 0.8; }
+.drawer-logo { display: inline-flex; align-items: center; gap: 10px; }
+.drawer-logo img { height: 34px; width: auto; }
+@media (max-width: 760px) { .logo-mark img { height: 46px; } }
+.footer-mark { display: block; height: 64px; width: auto; margin-bottom: 14px; }

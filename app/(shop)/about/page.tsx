@@ -3,7 +3,7 @@ import Link from "next/link";
 import InfoPage from "@/components/shop/InfoPage";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/constants";
 
-export const metadata: Metadata = { title: "Our story", description: "Soot & Saaz: block-printed clothing and handpicked jewellery, made in small batches in Jodhpur." };
+export const metadata: Metadata = { title: "Our story: handmade in Jodhpur", description: "Soot & Saaz makes hand block-printed kurtis, co-ord sets and festive wear, with handpicked jewellery, in small batches in Jodhpur, Rajasthan.", alternates: { canonical: "/about" } };
 
 const PHOTOS = ["/images/craft.jpg", "/images/products/patchwork-kantha-top-1.jpg", "/images/products/indigo-scallop-top-5.jpg"];
 

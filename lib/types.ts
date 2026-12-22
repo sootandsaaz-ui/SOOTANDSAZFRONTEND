@@ -94,3 +94,24 @@ export interface Order {
   status: string;
   createdAt: string;
 }
+
+export interface PostSection {
+  heading: string;
+  text: string;
+  images: string[];
+}
+
+export interface PostSummary {
+  _id: string;
+  title: string;
+  slug: string;
+  excerpt: string;
+  cover: string;
+  publishedAt?: string;
+  updatedAt?: string;
+}
+
+export interface Post extends PostSummary {
+  sections: PostSection[];
+  keywords: string[];
+}

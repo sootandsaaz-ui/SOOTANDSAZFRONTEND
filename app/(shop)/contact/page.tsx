@@ -5,7 +5,7 @@ import InfoPage from "@/components/shop/InfoPage";
 import WhatsAppContactForm from "@/components/shop/WhatsAppContactForm";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_DISPLAY, waLink } from "@/lib/constants";
 
-export const metadata: Metadata = { title: "Contact us" };
+export const metadata: Metadata = { title: "Contact us", description: "Questions about a kurti, size, colour or your order? Message Soot & Saaz on WhatsApp or Instagram. We reply personally.", alternates: { canonical: "/contact" } };
 
 export default function ContactPage() {
   return (

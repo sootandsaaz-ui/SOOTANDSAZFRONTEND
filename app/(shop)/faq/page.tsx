@@ -3,7 +3,7 @@ import InfoPage from "@/components/shop/InfoPage";
 import { FREE_SHIPPING_ABOVE, POLICY, SHIPPING_FEE } from "@/lib/constants";
 import { formatINR } from "@/lib/format";
 
-export const metadata: Metadata = { title: "FAQ" };
+export const metadata: Metadata = { title: "FAQ: sizes, shipping, returns & payment", description: "Answers about sizing, delivery across India, returns and exchanges, and secure payment for Soot & Saaz kurtis, co-ord sets and jewellery.", alternates: { canonical: "/faq" } };
 
 const FAQ: [string, [string, string][]][] = [
   [

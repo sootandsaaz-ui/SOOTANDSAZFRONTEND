@@ -8,6 +8,7 @@ import ProductGallery from "@/components/shop/ProductGallery";
 import { FREE_SHIPPING_ABOVE, waLink } from "@/lib/constants";
 import { apiOrNull } from "@/lib/api";
 import { formatINR } from "@/lib/format";
+import { jsonLd, SITE_URL, snippet } from "@/lib/seo";
 import type { Product } from "@/lib/types";
 
 type P = Promise<{ slug: string }>;
@@ -17,7 +18,14 @@ const load = (slug: string) => apiOrNull<{ product: Product; related: Product[] 
 
 export async function generateMetadata({ params }: { params: P }): Promise<Metadata> {
   const p = (await load((await params).slug))?.product;
-  return p ? { title: p.name, description: p.description.slice(0, 160) } : { title: "Shop" };
+  if (!p) return { title: "Shop" };
+  const description = snippet(p.description || `${p.name}: ${p.category.toLowerCase()} from Soot & Saaz, handmade in small batches in Jodhpur.`);
+  return {
+    title: `${p.name} | ${p.category}`,
+    description,
+    alternates: { canonical: `/products/${p.slug}` },
+    openGraph: { title: p.name, description, images: p.images.slice(0, 4) },
+  };
 }
 
 /** What to show instead of size buttons for products without sizes. */
@@ -90,6 +98,40 @@ export default async function ProductPage({ params }: { params: P }) {
           </ul>
         </div>
       </div>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd({
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: p.name,
+          description: snippet(p.description || p.name, 500),
+          image: p.images.slice(0, 6).map((u) => (u.startsWith("/") ? SITE_URL + u : u)),
+          sku: p.slug,
+          category: p.category,
+          brand: { "@type": "Brand", name: "Soot & Saaz" },
+          offers: {
+            "@type": "Offer",
+            url: `${SITE_URL}/products/${p.slug}`,
+            priceCurrency: "INR",
+            price: p.price,
+            availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+            itemCondition: "https://schema.org/NewCondition",
+          },
+        })}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+            { "@type": "ListItem", position: 2, name: p.category, item: `${SITE_URL}/products?category=${encodeURIComponent(p.category)}` },
+            { "@type": "ListItem", position: 3, name: p.name },
+          ],
+        })}
+      />
 
       {related.length > 0 && (
         <section className="section related">

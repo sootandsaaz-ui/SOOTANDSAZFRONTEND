@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import type { CatalogCollection } from "@/lib/types";
 import { INSTAGRAM_URL, waLink } from "@/lib/constants";
 import { useCart } from "./CartProvider";
-import { BagIcon, CloseIcon, InstagramIcon, MenuIcon, SparkleIcon, WhatsAppIcon } from "./Icons";
+import { BagIcon, CloseIcon, InstagramIcon, MenuIcon, WhatsAppIcon } from "./Icons";
 import { HeartIcon, useWishlist } from "./Wishlist";
 
 const cat = (c: string) => `/products?category=${encodeURIComponent(c)}`;
@@ -95,6 +95,9 @@ export default function Header({ collections, signedIn }: { collections: Catalog
                 )}
               </div>
             ))}
+            <Link href="/blog" className="hide-md">
+              Journal
+            </Link>
             <Link href="/about" className="hide-md">
               About
             </Link>
@@ -105,10 +108,8 @@ export default function Header({ collections, signedIn }: { collections: Catalog
           </div>
 
           <Link href="/" className="logo logo-mark" aria-label="Soot & Saaz home">
-            <SparkleIcon size={24} />
-            <span className="logo-text">
-              Soot <span>&amp;</span> Saaz
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo-mark.png" alt="Soot & Saaz" width={194} height={361} />
           </Link>
 
           <div className="header-actions">
@@ -152,7 +153,9 @@ export default function Header({ collections, signedIn }: { collections: Catalog
         onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}
       >
         <div className="drawer-head">
-          <span className="logo small">
+          <span className="logo small drawer-logo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo-mark.png" alt="" width={194} height={361} />
             Soot <span>&amp;</span> Saaz
           </span>
           <button className="icon-btn" onClick={() => setOpen(false)} aria-label="Close menu">
@@ -185,6 +188,7 @@ export default function Header({ collections, signedIn }: { collections: Catalog
             <HeartIcon size={15} /> Wishlist ({saved})
           </Link>
           <Link href="/track-order">Track order</Link>
+          <Link href="/blog">Journal (blog)</Link>
           <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/faq">FAQ</Link>

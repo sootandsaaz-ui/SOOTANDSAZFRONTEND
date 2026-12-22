@@ -2,7 +2,7 @@ import Link from "next/link";
 import BannerCarousel from "@/components/shop/BannerCarousel";
 import CategoryRail from "@/components/shop/CategoryRail";
 import HeroVideo from "@/components/shop/HeroVideo";
-import { ArrowIcon, BagIcon, GemIcon, HandIcon, InstagramIcon, ShieldIcon, SparkleIcon, TruckIcon, WhatsAppIcon } from "@/components/shop/Icons";
+import { ArrowIcon, GemIcon, HandIcon, InstagramIcon, ShieldIcon, SparkleIcon, TruckIcon, WhatsAppIcon } from "@/components/shop/Icons";
 import ProductCard, { toCard } from "@/components/shop/ProductCard";
 import ProductRail from "@/components/shop/ProductRail";
 import ReelsRail from "@/components/shop/ReelsRail";
@@ -11,6 +11,7 @@ import { FREE_SHIPPING_ABOVE, INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_DISPLAY,
 import { jewelleryOf } from "@/lib/catalog";
 import { connection } from "next/server";
 import { api } from "@/lib/api";
+import { jsonLd, SITE_URL } from "@/lib/seo";
 import type { Catalog, Product, SiteSettings } from "@/lib/types";
 import { formatINR } from "@/lib/format";
 
@@ -72,12 +73,6 @@ const INSTA_TILES = [
   "/images/products/reels/festive-sage-vneck-1.jpg",
 ];
 
-const STEPS = [
-  { icon: <GemIcon size={26} />, title: "Pick your piece", text: "Choose your size and add it to your cart. Not sure? The size guide helps." },
-  { icon: <ShieldIcon size={26} />, title: "Pay securely", text: "UPI, cards, netbanking or wallets, through Razorpay." },
-  { icon: <TruckIcon size={26} />, title: "We pack & ship", text: "Packed with care in Jodhpur and sent to your door. Track it any time." },
-];
-
 export default async function Home() {
   await connection(); // built per visit, so building the site never needs the backend
   const [{ spotlight, latest, bestsellers, jewellery }, site] = await Promise.all([loadProducts(), api<{ settings: SiteSettings; catalog: Catalog }>("/api/site", { cached: true })]);
@@ -89,6 +84,30 @@ export default async function Home() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd([
+          {
+            "@context": "https://schema.org",
+            "@type": "ClothingStore",
+            name: "Soot & Saaz",
+            url: SITE_URL,
+            logo: `${SITE_URL}/logo.png`,
+            image: `${SITE_URL}/images/hero-poster.jpg`,
+            description: "Hand block-printed kurtis, co-ord sets, festive suits and handpicked jewellery, made in small batches in Jodhpur.",
+            address: { "@type": "PostalAddress", addressLocality: "Jodhpur", addressRegion: "Rajasthan", addressCountry: "IN" },
+            telephone: WHATSAPP_DISPLAY || undefined,
+            sameAs: [INSTAGRAM_URL],
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "Soot & Saaz",
+            url: SITE_URL,
+            potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/products?q={search_term_string}`, "query-input": "required name=search_term_string" },
+          },
+        ])}
+      />
       {/* ── Hero: copy + square video with floating jewellery ── */}
       <section className="hero">
         <div className="hero-bg" aria-hidden="true">
@@ -119,15 +138,6 @@ export default async function Home() {
                 <GemIcon size={18} /> Shop jewellery
               </Link>
             </div>
-            <a href={waLink("Hi Soot & Saaz! I have a question.")} target="_blank" rel="noopener noreferrer" className="hero-wa anim-up" style={d(1000)}>
-              <span className="hero-wa-icon">
-                <WhatsAppIcon size={20} />
-              </span>
-              <span>
-                <strong>Questions?</strong> Ask us on WhatsApp
-              </span>
-              <ArrowIcon size={16} />
-            </a>
           </div>
 
           <div className="hero-art">
@@ -347,33 +357,6 @@ export default async function Home() {
           </div>
         </section>
       )}
-
-      {/* ── How it works ── */}
-      <section className="container section how">
-        <div className="section-head center" data-reveal>
-          <p className="eyebrow">
-            <BagIcon size={14} /> Simple &amp; secure
-          </p>
-          <h2 className="section-title">
-            From cart to doorstep in <em>3 steps</em>
-          </h2>
-        </div>
-        <ol className="steps" data-reveal>
-          {STEPS.map((s, i) => (
-            <li key={s.title} className="step" style={d(200 + i * 250)}>
-              <span className="step-num">{i + 1}</span>
-              <span className="step-icon">{s.icon}</span>
-              <strong>{s.title}</strong>
-              <span>{s.text}</span>
-            </li>
-          ))}
-        </ol>
-        <div className="center-cta" data-reveal>
-          <Link href="/products" className="btn btn-lg">
-            Start shopping <ArrowIcon />
-          </Link>
-        </div>
-      </section>
 
       {/* ── Story ── */}
       <section className="story">
